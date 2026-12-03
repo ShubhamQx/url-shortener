@@ -3,10 +3,11 @@ import { CreateLinkInputType } from "../validations/link.validations";
 import { nanoid } from "nanoid";
 import { linkTable, NewLink } from "../db/schema/link.schema";
 import { db } from "../db";
-import { and, desc, eq } from "drizzle-orm";
+import { and, count, desc, eq } from "drizzle-orm";
 import ApiError from "../utils/ApiError";
 import ApiResponse from "../utils/ApiResponse";
 import { linkFields } from "../utils/linkFields";
+import { MAX_LINKS_PER_USER } from "../config/limits";
 
 const generateUniqueCode = async () => {
 
@@ -75,6 +76,16 @@ const createShortenLink = async (
       const userId = (req as any).user.id
       const { fullLink } = req.body
 
+      // limit to links per user
+      const [{ totalLinks }] = await db
+      .select({totalLinks: count()})
+      .from(linkTable)
+      .where(eq(linkTable.userId, userId))
+
+      if(totalLinks >= MAX_LINKS_PER_USER){
+        throw new ApiError(403, `You can create up to ${MAX_LINKS_PER_USER} links`)
+      }
+      
       const shortCode = await generateUniqueCode()
 
       const newLink: NewLink = {
