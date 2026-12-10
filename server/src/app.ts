@@ -6,8 +6,11 @@ import ApiError from "./utils/ApiError";
 import AuthRoutes from "./routes/auth.routes";
 import LinkRoutes from "./routes/link.routes";
 import RedirectRoute from "./routes/redirect.routes"
+import { apiLimiter } from "./middlewares/rateLimit.middleware";
 
 const app = express();
+
+app.set("trust proxy", 1)
 
 app.use(
   cors({
@@ -21,6 +24,9 @@ app.use(cookieParser());
 // Config middlewares
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// adding rate limit for all api requests
+app.use("/api", apiLimiter)
 
 // Routes
 app.use("/api/v1/auth", AuthRoutes);

@@ -3,11 +3,12 @@ import { registerUser, loginUser, logoutUser, getMe } from "../controllers/auth.
 import { validate } from "../middlewares/validate.middleware";
 import { loginValidator, registerValidator } from "../validations/auth.validations";
 import { authMiddleware } from "../middlewares/auth.middleware";
+import { loginLimiter, registerLimiter } from "../middlewares/rateLimit.middleware";
 
 const router = express.Router();
 
-router.post("/register", validate(registerValidator), registerUser);
-router.post("/login", validate(loginValidator), loginUser)
+router.post("/register", registerLimiter, validate(registerValidator), registerUser);
+router.post("/login", loginLimiter, validate(loginValidator), loginUser)
 router.post("/logout", authMiddleware, logoutUser)
 router.get("/me", authMiddleware, getMe)
 
