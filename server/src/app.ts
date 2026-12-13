@@ -7,10 +7,13 @@ import AuthRoutes from "./routes/auth.routes";
 import LinkRoutes from "./routes/link.routes";
 import RedirectRoute from "./routes/redirect.routes"
 import { apiLimiter } from "./middlewares/rateLimit.middleware";
+import helmet from "helmet";
 
 const app = express();
 
 app.set("trust proxy", 1)
+app.use(helmet())
+
 
 app.use(
   cors({

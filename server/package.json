@@ -24,6 +24,7 @@
     "drizzle-orm": "^0.45.2",
     "express": "^5.2.1",
     "express-rate-limit": "^8.7.5",
+    "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
     "nanoid": "^5.1.11",
     "pg": "^8.20.0",
