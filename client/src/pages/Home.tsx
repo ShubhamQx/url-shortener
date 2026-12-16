@@ -19,10 +19,10 @@ const Home = () => {
     <div className="min-h-screen">
       <div className="flex flex-col items-center justify-center mt-20 px-6 gap-8 w-full max-w-3xl mx-auto">
         <div>
-          <h2 className="text-text-primary font-bold  text-5xl mb-4 text-center">
+          <h2 className="text-text-primary font-bold text-4xl  sm:text-5xl mb-2 sm:mb-4 text-center">
             Shorten long links in one click
           </h2>
-          <p className="text-text-muted text-center">
+          <p className="text-text-muted text-center text-sm sm:text-base">
             Turn long URLs into short, shareable links and track how they
             perform.
           </p>

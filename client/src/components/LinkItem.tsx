@@ -25,14 +25,14 @@ const LinkItem = ({ link, onDeleted }: LinkItemProp) => {
   };
 
   return (
-    <li className="text-text-primary odd:bg-foreground px-4 py-2 flex justify-between items-center gap-4">
+    <li className="text-text-primary odd:bg-foreground p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
       <div className="min-w-0">
         <div>
           <a
             href={shortUrl}
             target="_blank"
             rel="noreferrer" //It doesn't tell destination site which page you came from
-            className="text-base font-semibold text-text-primary block truncate hover:underline"
+            className="text-base font-semibold text-text-primary block break-all hover:underline"
           >
             {shortUrl}
           </a>
@@ -52,7 +52,7 @@ const LinkItem = ({ link, onDeleted }: LinkItemProp) => {
         </div>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 self-end sm:self-auto">
         <button
           onClick={() => copyToClipboard(shortUrl)}
           className="text-sm text-text-muted border border-border rounded-md  px-2 py-1 font-medium cursor-pointer bg-bg-light hover:bg-bg-light/80 active:bg-bg-light/40 transition-colors"

@@ -66,7 +66,7 @@ const ShortenForm = ({ onCreated }: ShortenFormProps) => {
   return (
     <div className="w-full flex flex-col gap-10">
       <div>
-        <form className="w-full flex gap-2" onSubmit={handleSubmit}>
+        <form className="w-full flex flex-col sm:flex-row gap-4 sm:gap-2" onSubmit={handleSubmit}>
           <input
             type="text"
             name="longURL"
