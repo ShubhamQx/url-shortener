@@ -17,7 +17,7 @@ const Home = () => {
 
   return (
     <div className="min-h-screen">
-      <div className="flex flex-col items-center justify-center mt-20 px-6 gap-8 w-full max-w-3xl mx-auto">
+      <div className="flex flex-col items-center justify-center mt-20 px-4 sm:px-6 gap-8 w-full max-w-3xl mx-auto">
         <div>
           <h2 className="text-text-primary font-bold text-4xl  sm:text-5xl mb-2 sm:mb-4 text-center">
             Shorten long links in one click
@@ -30,7 +30,7 @@ const Home = () => {
         <ShortenForm onCreated={handleCreated} />
       </div>
       {user && (
-        <section className="my-20 px-6">
+        <section className="my-20 px-4 sm:px-6">
           <div className="py-2 mb-2">
             <p className="text-text-muted text-lg font-semibold">Your links</p>
           </div>

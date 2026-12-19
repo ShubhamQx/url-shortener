@@ -20,18 +20,18 @@ const Header = ({ user }: HeaderProps) => {
 
   return (
     <header className="w-full bg-foreground">
-      <div className="max-w-360 mx-auto py-4 px-6 flex justify-between items-center">
+      <div className="max-w-360 mx-auto py-4 px-4 sm:px-6 flex justify-between items-center">
         <span className="font-extrabold text-2xl text-text-primary">
           Shawty
         </span>
         <div>
           {user ? (
-            <div className="flex gap-4 items-center">
-              <p className="text-base font-medium text-text-muted">
-                {user.fullName}
+            <div className="flex gap-2 sm:gap-4 items-center">
+              <p className="text-sm sm:text-base font-medium text-text-muted">
+                {user.fullName.split(' ')[0]}
               </p>
               <button
-                className="text-base leading-none font-medium border border-border text-text-primary py-2 px-4 rounded-md cursor-pointer transition-colors hover:bg-bg-light"
+                className="text-sm sm:text-base leading-none font-medium border border-border text-text-primary py-2 px-3 sm:px-4 rounded-md cursor-pointer transition-colors hover:bg-bg-light"
                 onClick={handleLogout}
               >
                 Logout
@@ -39,7 +39,7 @@ const Header = ({ user }: HeaderProps) => {
             </div>
           ) : (
             <Link to="/login">
-              <button className="text-base leading-none font-medium border border-border text-text-primary py-2 px-4 rounded-md cursor-pointer transition-colors hover:bg-bg-light">
+              <button className="text-sm sm:text-base leading-none font-medium border border-border text-text-primary py-2 px-3 sm:px-4 rounded-md cursor-pointer transition-colors hover:bg-bg-light">
                 Login
               </button>
             </Link>
